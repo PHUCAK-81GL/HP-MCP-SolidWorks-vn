@@ -1,0 +1,56 @@
+BỘ CÀI KẾT NỐI CLAUDE VỚI SOLIDWORKS (BẢN THỬ NGHIỆM)
+
+Bộ này kèm sẵn Python và thư viện: máy KHÔNG cần cài Python, lúc cài KHÔNG cần mạng, KHÔNG cần quyền quản trị.
+
+A. CẦN CÓ TRƯỚC
+1. Windows 10 hoặc 11, bản 64 bit.
+2. SOLIDWORKS đã cài, đã mở được bình thường.
+3. Claude Desktop (tải ở claude.com/download), đã đăng nhập bằng tài khoản của người dùng máy này và mở ít nhất một lần.
+
+B. CÀI
+1. Bấm chuột phải file ZIP, chọn Extract All để giải nén ra một thư mục. Không chạy từ trong file ZIP.
+2. Tắt hẳn Claude: chuột phải biểu tượng Claude ở góc phải thanh Taskbar, chọn Quit.
+3. Mở thư mục vừa giải nén (chỗ có file cai.py). Bấm vào thanh địa chỉ phía trên, gõ  cmd  rồi Enter.
+4. Trong cửa sổ đen vừa hiện, dán dòng này rồi Enter:
+
+   python\python.exe cai.py
+
+5. Chờ hiện chữ  CAI XONG.  Dòng nào ghi CHUA DAT thì đọc lý do ghi bên cạnh.
+
+C. KIỂM TRA TRÊN SOLIDWORKS CỦA MÁY NÀY (bắt buộc trước khi giao cho người dùng)
+1. Lưu và đóng các file đang làm. Mở SOLIDWORKS, chờ hiện xong màn hình chính.
+2. Trong cửa sổ đen ở trên, dán dòng này rồi Enter:
+
+   python\python.exe kiem_tra.py
+
+3. SOLIDWORKS sẽ tự tạo file mới, dựng một khối thử, đo lại thể tích, lắp ráp, xuất file, rồi đóng các file thử.
+   Đừng bấm vào SOLIDWORKS trong lúc chạy. Nếu hiện hộp thoại chọn template thì vào Tools > Options > Default Templates
+   chọn đủ Part, Assembly, Drawing rồi chạy lại.
+4. Xem dòng KET QUA. Bước nào CHUA DAT thì chưa dùng việc đó. File kết quả nằm trong thư mục  ket-qua.
+5. Mở lại Claude, tạo cuộc trò chuyện mới, gõ:  kiểm tra kết nối SOLIDWORKS
+
+D. DÙNG HẰNG NGÀY
+- Mở SOLIDWORKS trước, rồi mở Claude và nói bằng tiếng Việt. Ví dụ:
+  "Tạo part mới, vẽ chữ nhật 100x50 trên mặt top, đùn 20, khoét lỗ phi 10 xuyên giữa, rồi cho biết thể tích."
+- Bản thử nghiệm: làm trên FILE BẢN SAO và tự kiểm lại kích thước, khối lượng, số lượng vật tư.
+- Chương trình không ghi đè file. Muốn lưu vào file gốc thì tự bấm Ctrl+S trong SOLIDWORKS.
+- Claude xin xóa hoặc chạy mã tự do thì đọc kỹ rồi hãy đồng ý.
+
+E. LỖI THƯỜNG GẶP
+- "khong ghi duoc ...": Claude còn đang mở. Tắt hẳn Claude (mục B2) rồi chạy lại.
+- "không thấy cửa sổ nào đang mở" dù SOLIDWORKS đang mở: tắt cả SOLIDWORKS và Claude, mở lại bình thường,
+  không chọn "Run as administrator".
+- Phần mềm bảo vệ chặn: dừng lại, chụp thông báo gửi người cài. Không tắt phần mềm bảo vệ.
+- Claude không thấy công cụ sw_...: tắt hẳn Claude rồi mở lại.
+
+F. CẬP NHẬT, GỠ
+- Cập nhật: giải nén bộ mới, làm lại mục B. File cũ được cất trong  C:\HP-MCP-SolidWorks\ban-cu
+- Gỡ khỏi Claude: tắt Claude, làm như mục B3 rồi dán:  python\python.exe cai.py --go
+- Không xóa thư mục C:\HP-MCP-SolidWorks khi còn dùng. Thư mục vừa giải nén thì xóa được.
+
+DÀNH CHO CLAUDE (khi người dùng nhờ bạn cài)
+1. Đọc cai.py trước khi chạy, nói ngắn gọn nó làm gì.
+2. Chạy từ thư mục này:  python\python.exe cai.py --kiem-tra   rồi   python\python.exe cai.py
+3. SOLIDWORKS đang mở và người dùng đồng ý thì chạy  python\python.exe kiem_tra.py  (có thể mất vài phút).
+4. Bị phần mềm bảo vệ chặn thì dừng lại và báo nguyên văn. Không tắt, không thêm ngoại lệ.
+5. Báo lại từng dòng DAT, CHUA DAT, LUU Y. Nhắc người dùng tắt hẳn Claude rồi mở lại.

@@ -8,3 +8,7 @@ backup/
 *.dwg
 *.ctb
 *.bak*
+ket-qua/
+ban-cu/
+/python/
+*.zip

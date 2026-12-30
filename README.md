@@ -16,6 +16,27 @@ Cầu nối MCP giữa **Claude** và **SOLIDWORKS** (28 công cụ). Bạn nói
 
 Tên lệnh và số tham số đã đối chiếu với tài liệu API của SOLIDWORKS. **Lệnh bo góc (`sw_fillet`) phức tạp nhất, cần kiểm tra kỹ nhất.**
 
+## Cài trọn gói cho máy khách (không cần Python)
+
+Dành cho người đi cài hộ hoặc máy không có Python. Bộ này kèm sẵn Python và thư viện, lúc cài không cần mạng, không cần quyền quản trị, không dùng file `.bat`.
+
+1. Tải **`HP-MCP-SolidWorks-BoCai-....zip`** ở trang [Releases](https://github.com/PHUCAK-81GL/HP-MCP-SolidWorks-vn/releases/latest), giải nén ra một thư mục. *Nút Code > Download ZIP là mã nguồn, không kèm Python.*
+2. Tắt hẳn Claude (chuột phải biểu tượng Claude ở góc phải thanh Taskbar, chọn **Quit**).
+3. Mở thư mục vừa giải nén, bấm vào thanh địa chỉ, gõ `cmd` rồi Enter. Dán dòng sau, chờ hiện **CAI XONG**:
+
+   ```
+   python\python.exe cai.py
+   ```
+4. Lưu và đóng file đang làm, mở SOLIDWORKS, rồi **tự kiểm tra trên SOLIDWORKS của máy đó** trước khi giao cho người dùng:
+
+   ```
+   python\python.exe kiem_tra.py
+   ```
+
+`kiem_tra.py` tạo file mới, dựng một khối thử, so thể tích với số tính tay, lắp ráp, đặt hình chiếu, xuất file, rồi đóng các file thử. Có 16 bước, ghi rõ bước nào đạt, bước nào chưa. Bước nào chưa đạt thì **chưa dùng việc đó** trên máy ấy. Hướng dẫn đầy đủ nằm trong file `HUONG-DAN-CAI.txt` của bộ cài.
+
+Phần dưới đây là cách cài từ mã nguồn, dành cho máy có Python.
+
 ## Cần có trước
 
 1. Windows 10 hoặc 11, đã cài SOLIDWORKS.
@@ -95,6 +116,8 @@ Thêm vào mục `mcpServers` trong `%USERPROFILE%\.claude.json` (Claude Code) h
 
 ## Bảng kiểm
 
+Cách nhanh: chạy `kiem_tra.py` (xem mục cài trọn gói) rồi gửi file trong thư mục `ket-qua`. Bảng dưới để kiểm bằng tay qua Claude.
+
 Dành cho người có SOLIDWORKS. Làm trên file mới, không dùng file công việc. Chép bảng này, điền kết quả rồi gửi vào mục **Issues** của trang GitHub này. Ghi kèm: phiên bản SOLIDWORKS, ngôn ngữ cài đặt, phiên bản Windows.
 
 | # | Nói với Claude | Kết quả đúng | Đạt? |
@@ -122,6 +145,7 @@ Dành cho người có SOLIDWORKS. Làm trên file mới, không dùng file côn
 Python + COM (`SldWorks.Application`), gọi theo tên lúc chạy. `sw_com.py`: lớp gọi COM, thử lại khi bận, đổi mã lỗi thành lời.
 
 - `server.py`: các công cụ. `register.py`: khai báo với Claude.
+- `cai.py`, `kiem_tra.py`: trình cài và tự kiểm tra của bộ trọn gói. `dong-goi/dong_goi.py`: dựng bộ trọn gói từ Python bản nhúng của python.org.
 - `tests/`: SOLIDWORKS giả lập và bộ test (chạy trong thư mục đã giải nén).
 
 ```powershell

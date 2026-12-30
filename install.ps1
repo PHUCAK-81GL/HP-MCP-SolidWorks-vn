@@ -1,7 +1,7 @@
 # Cai HP-MCP-SolidWorks. Tham so: -Dest <thu muc cai>  -Uninstall  -TestHome <thu muc> (chi de chay thu, khong dung cau hinh that)
 param([string]$Dest = "C:\HP-MCP-SolidWorks", [string]$TestHome = "", [switch]$Uninstall)
 $ErrorActionPreference = "Stop"
-$files = "server.py", "sw_com.py", "register.py", "requirements.txt", "README.md", "LICENSE"
+$files = "server.py", "sw_com.py", "kiem_tra.py", "register.py", "requirements.txt", "README.md", "LICENSE"
 $py = Join-Path $Dest ".venv\Scripts\python.exe"
 $reg = @((Join-Path $Dest "register.py"))
 if ($TestHome) { $reg += "--home", $TestHome, "--appdata", "$TestHome\Roaming", "--localappdata", "$TestHome\Local" }

@@ -12,7 +12,7 @@ from mcp.server.fastmcp import FastMCP, Image
 
 from sw_com import EMPTY, NOTHING, SwError, connect, out_bool, out_long, out_text
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 mcp = FastMCP("hp-solidworks")
 
 PART, ASSEMBLY, DRAWING = 1, 2, 3
